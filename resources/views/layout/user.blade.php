@@ -85,18 +85,31 @@
                 </div>
             </a>
 
-            <!-- Riwayat -->
-            <a href="{{ route('main.riwayat') }}"
+            <!-- Denda -->
+            <a href="{{ route('main.denda') }}"
                class="flex items-center gap-3 min-h-[54px] px-3 rounded-xl
-               {{ request()->routeIs('main.riwayat.*') ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-blue-50' }}">
+               {{ request()->routeIs('main.denda') ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-blue-50' }}">
 
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/>
-                    <path d="M3 3v5h5M12 7v5l3 2"/>
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v10M15 9.5c0-1.38-1.34-2.5-3-2.5S9 8.12 9 9.5 10.34 12 12 12s3 1.12 3 2.5S13.66 17 12 17s-3-1.12-3-2.5"/>
                 </svg>
                 <div class="min-w-0 leading-tight">
-                    <div class="text-sm font-medium">Riwayat</div>
-                    <div class="text-[11px] {{ request()->routeIs('main.riwayat.*') ? 'text-blue-100' : 'text-slate-400' }}">Lihat riwayat peminjaman</div>
+                    <div class="text-sm font-medium">Denda</div>
+                    <div class="text-[11px] {{ request()->routeIs('main.denda') ? 'text-blue-100' : 'text-slate-400' }}">Informasi denda keterlambatan</div>
+                </div>
+            </a>
+
+            <!-- Pengumuman -->
+            <a href="{{ route('main.pengumuman') }}"
+               class="flex items-center gap-3 min-h-[54px] px-3 rounded-xl
+               {{ request()->routeIs('main.pengumuman') ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-blue-50' }}">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="min-w-0 leading-tight">
+                    <div class="text-sm font-medium">Pengumuman</div>
+                    <div class="text-[11px] {{ request()->routeIs('main.pengumuman') ? 'text-blue-100' : 'text-slate-400' }}">Informasi perpustakaan</div>
                 </div>
             </a>
 

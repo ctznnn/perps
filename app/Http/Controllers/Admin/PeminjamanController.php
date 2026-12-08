@@ -176,7 +176,7 @@ class PeminjamanController extends Controller
 
             $peminjaman->update([
                 'status' => 'dikembalikan',
-                'denda' => $hariTerlambat * 500,
+                'denda' => $hariTerlambat * 2000,
                 'tanggal_kembali_aktual' => now()->toDateString(),
             ]);
 
@@ -194,5 +194,39 @@ class PeminjamanController extends Controller
         });
 
         return back()->with('success', 'Buku berhasil dikembalikan.');
+    }
+
+    public function denda()
+    {
+        $hariIni = now()->startOfDay();
+
+        $items = PeminjamanItem::with(['buku', 'peminjaman.user'])
+            ->where(function ($query) use ($hariIni) {
+                $query->where('denda', '>', 0)
+                    ->orWhere(function ($q) use ($hariIni) {
+                        $q->where('status', 'dipinjam')
+                            ->whereHas('peminjaman', fn ($p) => $p->whereDate('tanggal_kembali', '<', $hariIni));
+                    });
+            })
+            ->latest()
+            ->get();
+
+        $items->transform(function (PeminjamanItem $item) use ($hariIni) {
+            $jatuhTempo = $item->peminjaman?->tanggal_kembali;
+            $hariTerlambat = $jatuhTempo && $hariIni->gt($jatuhTempo)
+                ? (int) $jatuhTempo->diffInDays($hariIni)
+                : 0;
+
+            $item->hari_terlambat = $hariTerlambat;
+            $item->nominal_denda = $item->status === 'dikembalikan'
+                ? (int) ($item->denda ?? 0)
+                : $hariTerlambat * 2000;
+
+            return $item;
+        });
+
+        $totalDenda = $items->sum('nominal_denda');
+
+        return view('admin.denda.denda', compact('items', 'totalDenda'));
     }
 }

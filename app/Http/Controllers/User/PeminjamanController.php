@@ -108,4 +108,40 @@ class PeminjamanController extends Controller
 
         return back()->with('success', 'Pengajuan pengembalian terkirim. Tunggu konfirmasi admin.');
     }
+
+    /**
+     * Daftar denda peminjaman milik user.
+     */
+    public function denda()
+    {
+        $items = PeminjamanItem::with(['buku', 'peminjaman'])
+            ->whereHas('peminjaman', fn ($query) => $query->where('user_id', Auth::id()))
+            ->where(function ($query) {
+                $query->where('denda', '>', 0)
+                    ->orWhere(function ($q) {
+                        $q->where('status', 'dipinjam')
+                            ->whereHas('peminjaman', fn ($p) => $p->whereDate('tanggal_kembali', '<', now()->startOfDay()));
+                    });
+            })
+            ->latest()
+            ->get();
+
+        $items->transform(function (PeminjamanItem $item) {
+            $jatuhTempo = $item->peminjaman?->tanggal_kembali;
+            $hariTerlambat = $jatuhTempo && now()->startOfDay()->gt($jatuhTempo)
+                ? (int) $jatuhTempo->diffInDays(now()->startOfDay())
+                : 0;
+
+            $item->hari_terlambat = $hariTerlambat;
+            $item->nominal_denda = $item->status === 'dikembalikan'
+                ? (int) ($item->denda ?? 0)
+                : $hariTerlambat * 2000;
+
+            return $item;
+        });
+
+        $totalDenda = $items->sum('nominal_denda');
+
+        return view('user.denda.denda', compact('items', 'totalDenda'));
+    }
 }

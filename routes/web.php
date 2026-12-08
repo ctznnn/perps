@@ -24,6 +24,13 @@ Route::middleware('auth')->group(function () {
         Route::get('/admin/dashboard', [dashboardController::class, 'adminDashboard'])->name('admin.dashboard');
         Route::get('/admin/admin/create', [Admincontroller::class, 'create'])->name('admin.admin.create');
         Route::post('/admin/admin', [Admincontroller::class, 'store'])->name('admin.admin.store');
+        Route::get('/admin/anggota', [Admincontroller::class, 'anggota'])->name('admin.anggota.index');
+        Route::get('/admin/pengumuman', [Admincontroller::class, 'pengumuman'])->name('admin.pengumuman.index');
+        Route::get('/admin/pengumuman/create', [Admincontroller::class, 'createPengumuman'])->name('admin.pengumuman.create');
+        Route::post('/admin/pengumuman', [Admincontroller::class, 'simpanPengumuman'])->name('admin.pengumuman.store');
+        Route::get('/admin/pengumuman/{pengumuman}/edit', [Admincontroller::class, 'editPengumuman'])->name('admin.pengumuman.edit');
+        Route::put('/admin/pengumuman/{pengumuman}', [Admincontroller::class, 'updatePengumuman'])->name('admin.pengumuman.update');
+        Route::delete('/admin/pengumuman/{pengumuman}', [Admincontroller::class, 'hapusPengumuman'])->name('admin.pengumuman.destroy');
         Route::get('/book', [AdminBukuController::class, 'index'])->name('book');
         Route::get('/book/create', [AdminBukuController::class, 'create'])->name('book.create');
         Route::post('/book', [AdminBukuController::class, 'store'])->name('book.store');
@@ -38,6 +45,7 @@ Route::middleware('auth')->group(function () {
         Route::patch('/admin/peminjaman/{peminjaman}/approve', [AdminPeminjamanController::class, 'approve'])->name('admin.peminjaman.approve');
         Route::patch('/admin/peminjaman/{peminjaman}/reject', [AdminPeminjamanController::class, 'reject'])->name('admin.peminjaman.reject');
         Route::patch('/admin/peminjaman/{peminjaman}/kembalikan', [AdminPeminjamanController::class, 'kembalikan'])->name('admin.peminjaman.kembalikan');
+        Route::get('/admin/denda', [AdminPeminjamanController::class, 'denda'])->name('denda.denda');
 
     });
     Route::get('/account', [AuthController::class, 'showAccount'])->name('auth.akun');
@@ -48,11 +56,13 @@ Route::middleware('auth')->group(function () {
         Route::get('user/buku', [dashboardController::class, 'mainDashboard'])->name('main.buku');
         Route::get('user/rak', [dashboardController::class, 'rak'])->name('main.rak');
         Route::get('user/kategori', [dashboardController::class, 'kategori'])->name('main.kategori');
+        Route::get('user/pengumuman', [dashboardController::class, 'pengumuman'])->name('main.pengumuman');
         Route::get('user/riwayat', [dashboardController::class, 'riwayat'])->name('main.riwayat');
 
         Route::get('user/notification', [dashboardController::class, 'notification'])->name('main.notifi');
          Route::get('/buku/{buku}', [UserBukuController::class, 'show'])->name('buku.show');
         Route::get('/peminjaman', [PeminjamanController::class, 'index'])->name('main.pengajuan');
+        Route::get('/denda', [PeminjamanController::class, 'denda'])->name('main.denda');
          Route::post('/pinjam', [PeminjamanController::class, 'pinjam'])->name('pinjam');
         Route::post('/peminjaman/{item}/kembalikan', [PeminjamanController::class, 'kembalikan'])->name('kembalikan');
 

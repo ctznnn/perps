@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Pengumuman;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
@@ -37,5 +38,79 @@ class Admincontroller extends Controller
 
         return redirect()->route('admin.admin.create')
             ->with('success', 'Akun admin berhasil dibuat.');
+    }
+
+    public function anggota(Request $request)
+    {
+        $anggota = User::where('role', 'user')
+            ->when(
+                $request->filled('search'),
+                fn ($query) => $query->where(function ($q) use ($request) {
+                    $q->where('name', 'like', '%' . $request->search . '%')
+                        ->orWhere('email', 'like', '%' . $request->search . '%');
+                })
+            )
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.anggota.index', compact('anggota'));
+    }
+
+    public function pengumuman()
+    {
+        $pengumuman = Pengumuman::latest()->paginate(10);
+
+        return view('admin.pengumuman.index', compact('pengumuman'));
+    }
+
+    public function createPengumuman()
+    {
+        return view('admin.pengumuman.create');
+    }
+
+    public function editPengumuman(Pengumuman $pengumuman)
+    {
+        return view('admin.pengumuman.edit', compact('pengumuman'));
+    }
+
+    public function simpanPengumuman(Request $request)
+    {
+        $validated = $request->validate([
+            'judul' => ['required', 'string', 'max:255'],
+            'isi' => ['required', 'string', 'max:2000'],
+        ], [
+            'judul.required' => 'Judul pengumuman wajib diisi.',
+            'isi.required' => 'Isi pengumuman wajib diisi.',
+        ]);
+
+        Pengumuman::create($validated);
+
+        return redirect()->route('admin.pengumuman.index')
+            ->with('success', 'Pengumuman berhasil dipublikasikan.');
+    }
+
+    public function updatePengumuman(Request $request, Pengumuman $pengumuman)
+    {
+        $validated = $request->validate([
+            'judul' => ['required', 'string', 'max:255'],
+            'isi' => ['required', 'string', 'max:2000'],
+        ], [
+            'judul.required' => 'Judul pengumuman wajib diisi.',
+            'isi.required' => 'Isi pengumuman wajib diisi.',
+        ]);
+
+        $pengumuman->update($validated);
+
+        return redirect()->route('admin.pengumuman.index')
+            ->with('success', 'Pengumuman berhasil diperbarui.');
+    }
+
+    public function hapusPengumuman(Pengumuman $pengumuman)
+    {
+        $pengumuman->delete();
+
+        return redirect()->route('admin.pengumuman.index')
+            ->with('success', 'Pengumuman berhasil dihapus.');
     }
 }

@@ -85,6 +85,13 @@ class dashboardController extends Controller
         return view('main.kategori', compact('kategori'));
     }
 
+    public function pengumuman()
+    {
+        $pengumuman = Pengumuman::latest()->paginate(10);
+
+        return view('user.pengumuman.index', compact('pengumuman'));
+    }
+
     public function rak()
     {
         $rak = Rak::with([

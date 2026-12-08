@@ -284,11 +284,12 @@
                 {{-- Widget: Pengumuman --}}
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="font-bold text-slate-900 text-sm">Pengumuman</h3>
+                        <a href="{{ route('main.pengumuman') }}" class="font-bold text-slate-900 text-sm hover:text-blue-600">Pengumuman</a>
+                        <a href="{{ route('main.pengumuman') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">Lihat semua</a>
                     </div>
                     <div class="space-y-4">
                         @forelse ($pengumuman ?? collect() as $p)
-                            <div class="flex items-start gap-3">
+                            <a href="{{ route('main.pengumuman') }}" class="flex items-start gap-3 rounded-lg hover:bg-slate-50">
                                 <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" stroke-linecap="round" stroke-linejoin="round"/>
@@ -298,7 +299,7 @@
                                     <h4 class="text-xs font-bold text-slate-800 leading-snug">{{ $p->judul }}</h4>
                                     <p class="text-[11px] text-slate-400 mt-0.5">{{ optional($p->created_at)->diffForHumans() }}</p>
                                 </div>
-                            </div>
+                            </a>
                         @empty
                             <p class="text-sm text-slate-500">Belum ada pengumuman.</p>
                         @endforelse
@@ -464,7 +465,7 @@
                     <ul class="text-[11px] text-slate-600 space-y-0.5 list-disc pl-3.5 leading-relaxed">
                         <li>Anda dapat meminjam buku selama 14 hari.</li>
                         <li>Buku dapat diperpanjang maksimal 2 kali jika tidak ada reservasi.</li>
-                        <li>Harap kembalikan buku tepat waktu untuk menghindari denda.</li>
+                        <li>Jika terlambat mengembalikan buku, dikenakan denda Rp2.000 per hari.</li>
                     </ul>
                 </div>
             </div>
